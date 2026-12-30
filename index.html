@@ -1,0 +1,280 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2027 새해 롤링페이퍼</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: sans-serif;
+    background: radial-gradient(ellipse at top, #242454, #080817);
+    color: white;
+    text-align: center;
+    padding: 40px 20px;
+}
+h1 {
+    font-size: clamp(45px, 12vw, 90px);
+    color: #ffdf91;
+    margin: 15px 0;
+    text-shadow: 0 0 30px #ffbb5555;
+}
+.subtitle {
+    color: #c5c5df;
+    line-height: 1.8;
+}
+.container {
+    max-width: 550px;
+    margin: auto;
+}
+.panel {
+    background: #ffffff0d;
+    border: 1px solid #ffffff22;
+    border-radius: 24px;
+    padding: 25px;
+    margin-top: 25px;
+    backdrop-filter: blur(15px);
+}
+#countdown {
+    font-size: clamp(20px, 5vw, 32px);
+    font-weight: bold;
+    color: #ffdf91;
+    margin: 20px 0;
+    font-variant-numeric: tabular-nums;
+}
+input, textarea {
+    width: 100%;
+    padding: 15px;
+    margin: 8px 0;
+    border: 1px solid #ffffff33;
+    border-radius: 12px;
+    background: #ffffff0d;
+    color: white;
+    font: inherit;
+}
+textarea {
+    height: 140px;
+    resize: vertical;
+}
+button {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(120deg, #ffe4a0, #ffb66d);
+    color: #292038;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 10px;
+}
+button:hover {
+    filter: brightness(1.1);
+}
+.message {
+    background: #fff4d9;
+    color: #342b39;
+    padding: 20px;
+    border-radius: 15px;
+    margin-top: 15px;
+    text-align: left;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+.star {
+    position: fixed;
+    background: white;
+    border-radius: 50%;
+    pointer-events: none;
+    animation: twinkle 3s infinite alternate;
+}
+@keyframes twinkle {
+    from { opacity: 0.15; }
+    to { opacity: 0.9; }
+}
+footer {
+    margin-top: 35px;
+    font-size: 12px;
+    color: #9999b5;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <p>✨ HAPPY NEW YEAR ✨</p>
+    <h1>2027</h1>
+    <h2>우리의 새해 롤링페이퍼</h2>
+
+    <p class="subtitle">
+        2026년의 마지막 마음을 담아,<br>
+        2027년의 첫 순간에 전해요.
+    </p>
+
+    <div class="panel">
+        <div id="status">🔒 타임캡슐 공개까지</div>
+        <div id="countdown">계산 중...</div>
+        <p>2027.01.01 00:00 KST</p>
+    </div>
+
+    <div class="panel">
+        <h2>💌 새해 편지 남기기</h2>
+
+        <form id="letterForm">
+            <input id="name"
+                   placeholder="닉네임"
+                   maxlength="20"
+                   required>
+
+            <textarea id="content"
+                      placeholder="새해에 전하고 싶은 이야기를 적어주세요."
+                      maxlength="500"
+                      required></textarea>
+
+            <button type="submit">
+                타임캡슐에 편지 넣기 💌
+            </button>
+        </form>
+
+        <p id="notice" aria-live="polite"></p>
+    </div>
+
+    <div class="panel">
+        <h2>📮 도착한 편지</h2>
+        <p id="messageCount"></p>
+        <div id="messages"></div>
+    </div>
+
+    <footer>
+        GOODBYE 2026 · HELLO 2027
+    </footer>
+</div>
+
+<script>
+const openDate = new Date(
+    "2027-01-01T00:00:00+09:00"
+).getTime();
+
+const storageKey = "rollingpaper2027";
+
+function getMessages() {
+    return JSON.parse(
+        localStorage.getItem(storageKey) || "[]"
+    );
+}
+
+function isOpen() {
+    return Date.now() >= openDate;
+}
+
+function updateCountdown() {
+    const distance = openDate - Date.now();
+
+    if (distance <= 0) {
+        document.getElementById("countdown").textContent =
+            "🎉 HAPPY NEW YEAR!";
+
+        document.getElementById("status").textContent =
+            "🔓 타임캡슐이 열렸습니다!";
+
+        renderMessages();
+        return;
+    }
+
+    const days = Math.floor(distance / 86400000);
+    const hours = Math.floor(distance / 3600000) % 24;
+    const minutes = Math.floor(distance / 60000) % 60;
+    const seconds = Math.floor(distance / 1000) % 60;
+
+    document.getElementById("countdown").textContent =
+        `${days}일 ${hours}시간 ${minutes}분 ${seconds}초`;
+}
+
+document.getElementById("letterForm")
+.addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const name = document.getElementById("name").value.trim();
+    const content = document.getElementById("content").value.trim();
+
+    if (!name || !content) return;
+
+    const messages = getMessages();
+
+    messages.push({ name, content });
+
+    localStorage.setItem(
+        storageKey,
+        JSON.stringify(messages)
+    );
+
+    document.getElementById("notice").textContent =
+        "💌 편지가 성공적으로 저장되었어요!";
+
+    this.reset();
+    renderMessages();
+});
+
+function renderMessages() {
+    const messages = getMessages();
+    const box = document.getElementById("messages");
+
+    document.getElementById("messageCount").textContent =
+        `총 ${messages.length}개의 편지가 도착했어요!`;
+
+    box.replaceChildren();
+
+    if (!isOpen()) {
+        box.textContent =
+            "🔒 편지는 2027년 새해가 되면 공개됩니다.";
+        return;
+    }
+
+    if (messages.length === 0) {
+        box.textContent = "아직 도착한 편지가 없어요.";
+        return;
+    }
+
+    messages.forEach(message => {
+        const card = document.createElement("div");
+        card.className = "message";
+
+        const author = document.createElement("strong");
+        author.textContent = "From. " + message.name;
+
+        const content = document.createElement("p");
+        content.textContent = message.content;
+
+        card.append(author, content);
+        box.appendChild(card);
+    });
+}
+
+for (let i = 0; i < 60; i++) {
+    const star = document.createElement("div");
+    star.className = "star";
+    star.style.left = Math.random() * 100 + "vw";
+    star.style.top = Math.random() * 100 + "vh";
+
+    const size = Math.random() * 3 + 1;
+    star.style.width = size + "px";
+    star.style.height = size + "px";
+    star.style.animationDelay = Math.random() * 3 + "s";
+
+    document.body.appendChild(star);
+}
+
+renderMessages();
+updateCountdown();
+setInterval(updateCountdown, 1000);
+</script>
+
+</body>
+</html>
