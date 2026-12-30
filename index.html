@@ -1,1170 +1,444 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ko">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#101023">
 <meta name="referrer" content="no-referrer">
 <title>2027 새해 롤링페이퍼</title>
-
 <style>
-* {
-    box-sizing: border-box;
-}
-
-body {
-    margin: 0;
-    min-height: 100vh;
-    padding: 85px 20px 40px;
-    font-family: "Pretendard", sans-serif;
-    background: radial-gradient(
-        ellipse at top,
-        #292950,
-        #080817
-    );
-    color: white;
-    text-align: center;
-}
-
-.top-menu {
-    position: fixed;
-    top: 15px;
-    right: 15px;
-    display: flex;
-    gap: 8px;
-    z-index: 100;
-}
-
-.top-menu button {
-    width: auto;
-    margin: 0;
-    padding: 11px 16px;
-    background: #ffffff15;
-    border: 1px solid #ffffff30;
-    border-radius: 12px;
-    backdrop-filter: blur(15px);
-    color: #ffdf91;
-    font-size: 14px;
-}
-
-.container {
-    position: relative;
-    max-width: 550px;
-    margin: auto;
-    z-index: 1;
-}
-
-h1 {
-    font-size: clamp(65px, 18vw, 110px);
-    margin: 10px 0;
-    color: #ffdf91;
-    text-shadow: 0 0 35px #ffbb5555;
-    letter-spacing: -3px;
-}
-
-h2 {
-    font-size: 22px;
-}
-
-.eyebrow {
-    color: #ffdf91;
-    letter-spacing: 4px;
-    font-size: 13px;
-}
-
-.subtitle {
-    color: #c5c5df;
-    line-height: 1.8;
-}
-
-.panel {
-    background: #ffffff0d;
-    border: 1px solid #ffffff22;
-    border-radius: 24px;
-    padding: 25px;
-    margin-top: 25px;
-    backdrop-filter: blur(15px);
-    box-shadow: 0 10px 40px #00000015;
-}
-
-.owner-badge {
-    display: none;
-    background: #ffdf9115;
-    color: #ffdf91;
-    border: 1px solid #ffdf9144;
-    border-radius: 30px;
-    padding: 8px 16px;
-    font-size: 13px;
-    margin: 15px auto;
-    width: fit-content;
-}
-
-.countdown {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 8px;
-    margin: 22px 0;
-}
-
-.time-box {
-    padding: 16px 5px;
-    background: #ffffff0d;
-    border-radius: 14px;
-}
-
-.time-number {
-    display: block;
-    font-size: clamp(24px, 7vw, 36px);
-    font-weight: bold;
-    color: #ffdf91;
-    font-variant-numeric: tabular-nums;
-}
-
-.time-label {
-    font-size: 12px;
-    color: #bdbdd2;
-}
-
-.date {
-    color: #aaaac4;
-    font-size: 13px;
-}
-
-input, textarea {
-    width: 100%;
-    padding: 15px;
-    margin: 8px 0;
-    border: 1px solid #ffffff33;
-    border-radius: 12px;
-    background: #ffffff0d;
-    color: white;
-    font: inherit;
-    outline: none;
-}
-
-input:focus, textarea:focus {
-    border-color: #ffdf91;
-}
-
-input::placeholder,
-textarea::placeholder {
-    color: #aaaac0;
-}
-
-textarea {
-    height: 140px;
-    resize: vertical;
-}
-
-button {
-    width: 100%;
-    padding: 15px;
-    border: none;
-    border-radius: 12px;
-    background: linear-gradient(
-        120deg,
-        #ffe4a0,
-        #ffb66d
-    );
-    color: #292038;
-    font-size: 16px;
-    font-weight: bold;
-    cursor: pointer;
-    margin-top: 10px;
-    transition: 0.2s;
-}
-
-button:hover {
-    filter: brightness(1.1);
-}
-
-.secondary {
-    background: #ffffff12;
-    color: white;
-}
-
-#messageCount {
-    color: #bdbdd2;
-}
-
-#notice {
-    color: #ffdf91;
-    font-size: 14px;
-}
-
-.message {
-    background: #fff4d9;
-    color: #342b39;
-    padding: 20px;
-    border-radius: 15px;
-    margin-top: 15px;
-    text-align: left;
-    overflow-wrap: anywhere;
-    white-space: pre-wrap;
-}
-
-.message:nth-child(2n) {
-    background: #ffe3ec;
-}
-
-.message:nth-child(3n) {
-    background: #e3e7ff;
-}
-
-.message p {
-    line-height: 1.7;
-}
-
-.lock {
-    font-size: 42px;
-    margin: 20px 0;
-}
-
-.modal {
-    position: fixed;
-    inset: 0;
-    background: #000000aa;
-    backdrop-filter: blur(8px);
-    display: none;
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
-    z-index: 200;
-}
-
-.modal.active {
-    display: flex;
-}
-
-.modal-box {
-    width: 100%;
-    max-width: 430px;
-    max-height: 90vh;
-    overflow-y: auto;
-    background: #22223d;
-    border: 1px solid #ffffff25;
-    border-radius: 24px;
-    padding: 25px;
-}
-
-.modal-box p {
-    color: #bdbdd2;
-    font-size: 14px;
-    line-height: 1.7;
-}
-
-.link-box {
-    background: #ffffff08;
-    border: 1px solid #ffffff15;
-    border-radius: 15px;
-    padding: 15px;
-    margin: 15px 0;
-    text-align: left;
-}
-
-.link-box input {
-    font-size: 12px;
-}
-
-.warning {
-    color: #ffb99b !important;
-    font-size: 12px !important;
-}
-
-.star {
-    position: fixed;
-    background: white;
-    border-radius: 50%;
-    pointer-events: none;
-    animation: twinkle 3s infinite alternate;
-    z-index: 0;
-}
-
-@keyframes twinkle {
-    from { opacity: 0.1; }
-    to { opacity: 0.9; }
-}
-
-.toast {
-    position: fixed;
-    bottom: 30px;
-    left: 50%;
-    transform: translate(-50%, 30px);
-    background: #fff4d9;
-    color: #292038;
-    padding: 14px 24px;
-    border-radius: 30px;
-    font-size: 14px;
-    opacity: 0;
-    transition: 0.3s;
-    pointer-events: none;
-    z-index: 300;
-    max-width: 90vw;
-}
-
-.toast.show {
-    opacity: 1;
-    transform: translate(-50%, 0);
-}
-
-footer {
-    margin-top: 35px;
-    color: #9999b5;
-    font-size: 12px;
-    letter-spacing: 2px;
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .star {
-        animation: none;
-        opacity: 0.5;
-    }
-}
+:root{color-scheme:dark;--gold:#ffdf91;--muted:#bdbdd2;--line:#ffffff26;--ink:#302638}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;min-height:100vh;padding:94px 20px 35px;background:radial-gradient(ellipse at 50% 0%,#31305a 0%,#15152e 47%,#080817 90%);color:#f9f8ff;font-family:Pretendard,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;text-align:center}
+button,input,textarea{font:inherit}
+button{cursor:pointer;border:0;font-weight:700;border-radius:13px;padding:15px 18px;background:linear-gradient(120deg,#ffe4a0,#ffb66d);color:var(--ink);width:100%;transition:filter .2s,background .2s}
+button:hover:not(:disabled){filter:brightness(1.08)}
+button:disabled{opacity:.48;cursor:not-allowed}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.secondary{background:#ffffff10;color:#f9f8ff;border:1px solid var(--line)}
+.top-menu{position:fixed;top:14px;right:14px;display:flex;gap:8px;z-index:10}
+.top-menu button{width:auto;padding:11px 16px;font-size:14px;color:var(--gold);background:#24243ecf;border:1px solid var(--line);backdrop-filter:blur(15px)}
+.container{max-width:550px;margin:auto;position:relative;z-index:1}
+.eyebrow{color:var(--gold);letter-spacing:4px;font-size:12px;font-weight:700;margin:0}
+h1{font-size:clamp(76px,20vw,116px);line-height:1.05;color:var(--gold);margin:12px 0;text-shadow:0 0 45px #ffbb5550;letter-spacing:-5px}
+h2{font-size:22px;line-height:1.4;margin:0 0 15px;overflow-wrap:anywhere}
+.subtitle{color:var(--muted);line-height:1.8;margin:0}
+.panel{background:#ffffff0c;border:1px solid var(--line);border-radius:24px;padding:25px;margin-top:22px;backdrop-filter:blur(15px);box-shadow:0 15px 50px #0002}
+.panel p{line-height:1.65}
+.owner-badge{color:var(--gold);border:1px solid #ffdf9144;background:#ffdf9110;font-size:13px;border-radius:50px;padding:7px 14px;width:fit-content;margin:15px auto}
+.countdown{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:20px 0 13px}
+.time-box{background:#ffffff0d;padding:16px 4px;border-radius:14px}
+.time-number{display:block;font-size:clamp(23px,7vw,36px);font-variant-numeric:tabular-nums;font-weight:750;color:var(--gold);line-height:1.15}
+.time-label,.date{color:var(--muted);font-size:12px}
+.celebrate{font-size:clamp(20px,5vw,30px);font-weight:700;color:var(--gold);margin:22px 0}
+label{display:block;text-align:left;color:var(--muted);font-size:13px;font-weight:600;margin:12px 0 6px}
+input,textarea{width:100%;border:1px solid #ffffff30;border-radius:12px;background:#ffffff0a;color:white;padding:14px;outline:none}
+input::placeholder,textarea::placeholder{color:#a7a7c1}
+textarea{height:140px;resize:vertical}
+.hint{font-size:12px;color:var(--muted);text-align:left;margin:5px 0 15px}
+.counter{text-align:right;color:var(--muted);font-size:12px;margin:5px 0 12px}
+.statusline{font-size:13px;color:var(--gold);margin:10px 0 0;overflow-wrap:anywhere}
+#messageCount{font-size:14px;color:var(--muted)}
+.lock{font-size:42px;margin:22px 0 4px}
+.lock-text{font-size:14px;color:var(--muted);margin:0}
+.message{border-radius:15px;padding:19px;margin-top:12px;text-align:left;overflow-wrap:anywhere;color:#342b39;background:#fff4d9}
+.message:nth-child(2n){background:#ffe3ec}
+.message:nth-child(3n){background:#e3e7ff}
+.message strong{font-size:13px}
+.message p{white-space:pre-wrap;margin:7px 0 0;line-height:1.7}
+.warning{color:#ffb99b;font-size:12px;text-align:left;line-height:1.65}
+.owner-actions,.actions{display:grid;gap:9px}
+dialog{width:calc(100% - 32px);max-width:440px;max-height:90vh;overflow:auto;background:#22223d;color:white;border:1px solid var(--line);border-radius:24px;padding:24px;box-shadow:0 12px 60px #0008}
+dialog::backdrop{background:#000a;backdrop-filter:blur(6px)}
+dialog p{color:var(--muted);font-size:14px;line-height:1.7}
+.link-box{text-align:left;margin:15px 0;border:1px solid var(--line);background:#ffffff08;border-radius:15px;padding:14px}
+.link-box input{font-size:12px;margin:8px 0;min-width:0}
+.link-box .warning{color:#ffb99b!important;font-size:12px}
+.star{position:fixed;border-radius:50%;background:white;pointer-events:none;animation:twinkle 3.5s infinite alternate;z-index:0}
+@keyframes twinkle{from{opacity:.12}to{opacity:.75}}
+@media(prefers-reduced-motion:reduce){.star{animation:none;opacity:.45}}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:40;background:#fff4d9;color:#302638;border-radius:24px;padding:12px 20px;box-shadow:0 10px 35px #0004;width:max-content;max-width:90vw;overflow-wrap:anywhere;font-size:14px}
+footer{color:#9999b5;font-size:11px;letter-spacing:2px;margin:30px 0 0}
+@media(max-width:380px){body{padding-left:13px;padding-right:13px}.panel{padding:19px}.countdown{gap:5px}.time-number{font-size:22px}}
 </style>
 </head>
-
 <body>
-
-<!-- 상단 메뉴 -->
-
-<div class="top-menu">
-    <button onclick="openModal('createModal')">
-        ＋ 만들기
-    </button>
-
-    <button onclick="sharePaper()">
-        ↗ 공유
-    </button>
-</div>
-
-<!-- 메인 화면 -->
-
+<header class="top-menu">
+  <button id="createButton" type="button">＋ 만들기</button>
+  <button id="shareButton" type="button" disabled>↗ 공유</button>
+</header>
 <main class="container">
-
-    <p class="eyebrow">
-        ✨ HAPPY NEW YEAR ✨
-    </p>
-
-    <h1>2027</h1>
-
-    <h2 id="paperTitle">
-        우리의 새해 롤링페이퍼
-    </h2>
-
-    <div class="owner-badge" id="ownerBadge">
-        👑 롤링페이퍼 주인
+  <p class="eyebrow">✦ HAPPY NEW YEAR ✦</p>
+  <h1>2027</h1>
+  <h2 id="paperTitle">우리의 새해 롤링페이퍼</h2>
+  <div class="owner-badge" id="ownerBadge" hidden>👑 주인 전용 접속</div>
+  <p class="subtitle">2026년의 마지막 마음을 담아,<br>2027년의 첫 순간에 전해요.</p>
+  <section class="panel">
+    <div id="status">🔒 타임캡슐 공개까지</div>
+    <div id="countdown" class="countdown" aria-label="공개까지 남은 시간">
+      <div class="time-box"><span class="time-number" id="days">--</span><span class="time-label">일</span></div>
+      <div class="time-box"><span class="time-number" id="hours">--</span><span class="time-label">시간</span></div>
+      <div class="time-box"><span class="time-number" id="minutes">--</span><span class="time-label">분</span></div>
+      <div class="time-box"><span class="time-number" id="seconds">--</span><span class="time-label">초</span></div>
     </div>
-
-    <p class="subtitle">
-        2026년의 마지막 마음을 담아,<br>
-        2027년의 첫 순간에 전해요.
-    </p>
-
-    <!-- 카운트다운 -->
-
-    <section class="panel">
-
-        <div id="status">
-            🔒 타임캡슐 공개까지
-        </div>
-
-        <div class="countdown" id="countdown">
-
-            <div class="time-box">
-                <span class="time-number" id="days">00</span>
-                <span class="time-label">일</span>
-            </div>
-
-            <div class="time-box">
-                <span class="time-number" id="hours">00</span>
-                <span class="time-label">시간</span>
-            </div>
-
-            <div class="time-box">
-                <span class="time-number" id="minutes">00</span>
-                <span class="time-label">분</span>
-            </div>
-
-            <div class="time-box">
-                <span class="time-number" id="seconds">00</span>
-                <span class="time-label">초</span>
-            </div>
-
-        </div>
-
-        <p class="date">
-            2027.01.01 00:00 KST
-        </p>
-
-    </section>
-
-    <!-- 편지 작성 -->
-
-    <section class="panel">
-
-        <h2>💌 새해 편지 남기기</h2>
-
-        <form id="letterForm">
-
-            <input
-                id="name"
-                placeholder="닉네임"
-                maxlength="20"
-                aria-label="닉네임"
-                required
-            >
-
-            <textarea
-                id="content"
-                placeholder="새해에 전하고 싶은 이야기를 적어주세요."
-                maxlength="500"
-                aria-label="편지 내용"
-                required
-            ></textarea>
-
-            <button type="submit">
-                타임캡슐에 편지 넣기 💌
-            </button>
-
-        </form>
-
-        <p id="notice" aria-live="polite"></p>
-
-    </section>
-
-    <!-- 편지 목록 -->
-
-    <section class="panel">
-
-        <h2>📮 도착한 편지</h2>
-
-        <p id="messageCount"></p>
-
-        <div id="messages"></div>
-
-    </section>
-
-    <!-- 주인 전용 관리 메뉴 -->
-
-    <section class="panel"
-             id="ownerPanel"
-             style="display:none">
-
-        <h2>👑 주인 전용 메뉴</h2>
-
-        <button onclick="sharePaper()">
-            친구 공유용 링크 공유
-        </button>
-
-        <button
-            class="secondary"
-            onclick="copyOwnerLink()"
-        >
-            🔑 주인 전용 링크 복사
-        </button>
-
-        <p class="warning">
-            주인 전용 링크는 다른 사람에게 보내지 마세요.
-        </p>
-
-    </section>
-
-    <footer>
-        GOODBYE 2026 · HELLO 2027
-    </footer>
-
+    <div id="celebrate" class="celebrate" hidden>🎉 HAPPY NEW YEAR!</div>
+    <p class="date">2027.01.01 00:00 · 한국 시간</p>
+  </section>
+  <section id="homePanel" class="panel">
+    <h2>나만의 새해 타임캡슐</h2>
+    <p class="subtitle">롤링페이퍼를 만들어 친구들에게 링크를 보내 보세요.</p>
+    <p><button type="button" id="homeCreate">＋ 롤링페이퍼 만들기</button></p>
+    <p id="connectionNotice" class="warning" role="status"></p>
+  </section>
+  <section id="letterPanel" class="panel" hidden>
+    <h2>💌 새해 편지 남기기</h2>
+    <form id="letterForm">
+      <label for="sender">닉네임</label>
+      <input id="sender" maxlength="20" required placeholder="어떤 이름으로 보낼까요?" autocomplete="off">
+      <label for="content">새해 편지</label>
+      <textarea id="content" maxlength="500" required placeholder="2027년의 첫 순간에 전하고 싶은 이야기"></textarea>
+      <p class="counter"><span id="length">0</span> / 500</p>
+      <p class="hint">전화번호, 주소 등 개인 정보는 적지 마세요.</p>
+      <button id="sendButton" type="submit">타임캡슐에 편지 넣기 💌</button>
+    </form>
+    <p id="notice" class="statusline" aria-live="polite"></p>
+  </section>
+  <section id="messagePanel" class="panel" hidden>
+    <h2>📮 도착한 편지</h2>
+    <p id="messageCount">불러오는 중...</p>
+    <div id="messages" aria-live="polite"></div>
+  </section>
+  <section id="ownerPanel" class="panel" hidden>
+    <h2>👑 주인 전용 메뉴</h2>
+    <div class="owner-actions">
+      <button id="ownerShare" type="button">친구 공유용 링크 공유</button>
+      <button class="secondary" id="copyOwner" type="button">🔑 주인 전용 링크 복사</button>
+    </div>
+    <p class="warning">주인 전용 링크를 잃어버리면 이 사이트에서 재발급할 수 없어요. 다른 사람에게 보내지 말고 안전하게 보관해 주세요.</p>
+  </section>
+  <footer>GOODBYE 2026 · HELLO 2027</footer>
 </main>
 
-<!-- 만들기 팝업 -->
-
-<div class="modal" id="createModal">
-
-    <div class="modal-box"
-         role="dialog"
-         aria-modal="true">
-
-        <h2>✨ 나만의 롤링페이퍼</h2>
-
-        <p>
-            새로운 롤링페이퍼를 만들고<br>
-            친구들에게 링크를 공유해 보세요!
-        </p>
-
-        <form id="createForm">
-
-            <input
-                id="newPaperName"
-                placeholder="롤링페이퍼 이름"
-                maxlength="30"
-                required
-            >
-
-            <button type="submit">
-                롤링페이퍼 만들기
-            </button>
-
-            <button
-                type="button"
-                class="secondary"
-                onclick="closeModal('createModal')"
-            >
-                취소
-            </button>
-
-        </form>
-
+<dialog id="createModal" aria-labelledby="createTitle">
+  <h2 id="createTitle">✨ 나만의 롤링페이퍼</h2>
+  <p>친구 공유용 링크와 주인 전용 링크를 각각 만들어 드려요.</p>
+  <form id="createForm">
+    <label for="newPaperName">롤링페이퍼 이름</label>
+    <input id="newPaperName" required maxlength="30" placeholder="예: 우리 반, 민지의">
+    <p class="hint">링크 이름은 방문자에게도 보여요. 닉네임을 추천해요.</p>
+    <div class="actions">
+      <button type="submit" id="submitCreate">롤링페이퍼 만들기</button>
+      <button type="button" class="secondary" id="cancelCreate">취소</button>
     </div>
+    <p class="statusline" id="createNotice" aria-live="polite"></p>
+  </form>
+</dialog>
 
-</div>
-
-<!-- 생성 완료 팝업 -->
-
-<div class="modal" id="successModal">
-
-    <div class="modal-box"
-         role="dialog"
-         aria-modal="true">
-
-        <h2>🎉 생성 완료!</h2>
-
-        <p>
-            친구 공유용 링크와 주인 전용 링크가<br>
-            각각 생성되었습니다.
-        </p>
-
-        <div class="link-box">
-
-            <strong>🔗 친구 공유용 링크</strong>
-
-            <input id="publicLink" readonly>
-
-            <button onclick="copyPublicLink()">
-                공유 링크 복사
-            </button>
-
-        </div>
-
-        <div class="link-box">
-
-            <strong>🔑 주인 전용 접속 링크</strong>
-
-            <input id="ownerLink" readonly>
-
-            <button onclick="copyCreatedOwnerLink()">
-                주인 링크 복사
-            </button>
-
-            <p class="warning">
-                이 링크는 다른 사람에게 공유하지 마세요.
-                반드시 따로 보관해주세요.
-            </p>
-
-        </div>
-
-        <button onclick="enterOwnerPage()">
-            👑 내 롤링페이퍼 접속
-        </button>
-
-    </div>
-
-</div>
-
-<!-- 알림 -->
-
-<div class="toast" id="toast" role="status"></div>
+<dialog id="successModal" aria-labelledby="successTitle">
+  <h2 id="successTitle">🎉 생성 완료!</h2>
+  <p>링크 두 개의 용도가 달라요.</p>
+  <div class="link-box">
+    <label for="publicLink">🔗 친구 공유용 링크</label>
+    <input id="publicLink" readonly>
+    <button id="copyPublicCreated" type="button">공유 링크 복사</button>
+  </div>
+  <div class="link-box">
+    <label for="ownerLink">🔑 주인 전용 접속 링크</label>
+    <input id="ownerLink" readonly>
+    <button id="copyOwnerCreated" class="secondary" type="button">주인 링크 복사</button>
+    <p class="warning">이 링크를 가진 사람은 공개 후 편지를 읽을 수 있습니다. 반드시 나만 보관하세요.</p>
+  </div>
+  <button id="enterOwner" type="button">내 롤링페이퍼 접속</button>
+</dialog>
+<div id="toast" class="toast" role="status" hidden></div>
 
 <script>
+"use strict";
 
-/* 공개 날짜 */
+/* ===== Supabase에서 아래 두 값만 교체하세요 ===== */
+const SUPABASE_URL = "https://YOUR_PROJECT_REF.supabase.co";
+const SUPABASE_KEY = "YOUR_PUBLISHABLE_KEY"; // sb_publishable_... (또는 기존 공개 anon key)
+/* 절대 sb_secret_... / service_role 키를 넣지 마세요. */
+/* ============================================== */
 
-const openDate = new Date(
-    "2027-01-01T00:00:00+09:00"
-).getTime();
+const $ = id => document.getElementById(id);
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+const TOKEN = /^[0-9a-f]{64}$/;
+const query = new URLSearchParams(location.search);
+const requestedId = query.get("id");
+const paperId = UUID.test(requestedId || "") ? requestedId : null;
+// 비밀 토큰을 URL의 #fragment에 넣어 웹 호스팅 요청이나 referrer에 포함하지 않음.
+const hash = new URLSearchParams(location.hash.slice(1));
+const rawToken = hash.get("owner") || "";
+const ownerToken = TOKEN.test(rawToken) ? rawToken : null;
+const configured = /^https:\/\//.test(SUPABASE_URL)
+  && !SUPABASE_URL.includes("YOUR_PROJECT_REF")
+  && (SUPABASE_KEY.startsWith("sb_publishable_") || SUPABASE_KEY.startsWith("eyJ"));
+const rpcBase = SUPABASE_URL.replace(/\/+$/, "") + "/rest/v1/rpc/";
+const fixedOpenAt = Date.parse("2027-01-01T00:00:00+09:00");
 
-/* 현재 롤링페이퍼 정보 */
+let paper = null, createdPublic = "", createdOwner = "";
+let anchorMs = Date.now(), anchorPerf = performance.now(), openAt = fixedOpenAt;
+let refreshing = false, sending = false, sentOpeningRefresh = false, toastTimer;
+let timerVerified = false;
 
-const params = new URLSearchParams(location.search);
-
-const paperId = params.get("id") || "default";
-
-const ownerToken = params.get("owner") || "";
-
-const storageKey = "rollingpaper2027_" + paperId;
-
-const paperInfoKey = "paper_info_" + paperId;
-
-let createdPublicLink = "";
-let createdOwnerLink = "";
-
-/* 저장된 롤링페이퍼 정보 */
-
-function getPaperInfo() {
-
-    try {
-        return JSON.parse(
-            localStorage.getItem(paperInfoKey) || "null"
-        );
-    } catch {
-        return null;
-    }
+async function rpc(name, args) {
+  if (!configured) throw new Error("CONFIG_MISSING");
+  const headers = { "apikey": SUPABASE_KEY, "Content-Type": "application/json" };
+  // 기존 anon JWT 키일 때만 Authorization 헤더가 필요함.
+  if (SUPABASE_KEY.startsWith("eyJ")) headers.Authorization = "Bearer " + SUPABASE_KEY;
+  const res = await fetch(rpcBase + name, {
+    method:"POST", headers, body:JSON.stringify(args),
+    cache:"no-store", referrerPolicy:"no-referrer",
+    ...(typeof AbortSignal.timeout === "function" ? {signal:AbortSignal.timeout(15000)} : {})
+  });
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({}));
+    throw new Error(err.message || "REQUEST_FAILED");
+  }
+  return res.json();
 }
-
-const paperInfo = getPaperInfo();
-
-const paperName = (
-    paperInfo?.name ||
-    params.get("name") ||
-    "우리의"
-).slice(0, 30);
-
-document.getElementById("paperTitle").textContent =
-    paperName + " 새해 롤링페이퍼";
-
-document.title =
-    paperName + " | 2027 새해 롤링페이퍼";
-
-/* 주인 전용 토큰 확인 */
-
-function isOwner() {
-
-    const info = getPaperInfo();
-
-    return Boolean(
-        info &&
-        ownerToken &&
-        info.ownerToken === ownerToken
-    );
+function buildLink(id, token = "") {
+  const url = new URL(location.href);
+  url.search = ""; url.hash = "";
+  url.searchParams.set("id", id);
+  if (token) url.hash = new URLSearchParams({owner: token}).toString();
+  return url.href;
 }
-
-/* 주인 전용 화면 표시 */
-
-if (isOwner()) {
-
-    document.getElementById("ownerBadge")
-        .style.display = "block";
-
-    document.getElementById("ownerPanel")
-        .style.display = "block";
+function toast(message) {
+  $("toast").textContent = message;
+  $("toast").hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { $("toast").hidden = true; }, 3200);
 }
-
-/* 무작위 토큰 생성 */
-
-function generateToken() {
-
-    const bytes = new Uint8Array(32);
-
-    crypto.getRandomValues(bytes);
-
-    return Array.from(bytes)
-        .map(byte =>
-            byte.toString(16).padStart(2, "0")
-        )
-        .join("");
+async function copyText(value, label) {
+  try {
+    await navigator.clipboard.writeText(value);
+    toast(label);
+  } catch {
+    prompt("링크를 복사해 주세요.", value);
+  }
 }
-
-/* 링크 생성 */
-
-function buildLink(id, name, token = "") {
-
-    const url = new URL(location.href);
-
-    url.search = "";
-    url.hash = "";
-
-    url.searchParams.set("id", id);
-    url.searchParams.set("name", name);
-
-    if (token) {
-        url.searchParams.set("owner", token);
-    }
-
-    return url.toString();
-}
-
-/* 편지 불러오기 */
-
-function getMessages() {
-
-    try {
-
-        const data = JSON.parse(
-            localStorage.getItem(storageKey) || "[]"
-        );
-
-        return Array.isArray(data) ? data : [];
-
-    } catch {
-        return [];
-    }
-}
-
-/* 공개 여부 */
-
-function isOpen() {
-    return Date.now() >= openDate;
-}
-
-/* 카운트다운 */
-
-let hasOpened = false;
-
-function updateCountdown() {
-
-    const distance = openDate - Date.now();
-
-    if (distance <= 0) {
-
-        document.getElementById("status").textContent =
-            isOwner()
-                ? "🔓 타임캡슐이 열렸습니다!"
-                : "🎉 2027년 새해가 밝았습니다!";
-
-        const countdown =
-            document.getElementById("countdown");
-
-        countdown.style.display = "block";
-
-        countdown.textContent =
-            "🎉 HAPPY NEW YEAR!";
-
-        if (!hasOpened) {
-            hasOpened = true;
-            renderMessages();
-        }
-
-        return;
-    }
-
-    const days = Math.floor(distance / 86400000);
-
-    const hours =
-        Math.floor(distance / 3600000) % 24;
-
-    const minutes =
-        Math.floor(distance / 60000) % 60;
-
-    const seconds =
-        Math.floor(distance / 1000) % 60;
-
-    document.getElementById("days").textContent =
-        String(days).padStart(2, "0");
-
-    document.getElementById("hours").textContent =
-        String(hours).padStart(2, "0");
-
-    document.getElementById("minutes").textContent =
-        String(minutes).padStart(2, "0");
-
-    document.getElementById("seconds").textContent =
-        String(seconds).padStart(2, "0");
-}
-
-/* 편지 작성 */
-
-document.getElementById("letterForm")
-.addEventListener("submit", function(e) {
-
-    e.preventDefault();
-
-    const name =
-        document.getElementById("name").value.trim();
-
-    const content =
-        document.getElementById("content").value.trim();
-
-    if (!name || !content) return;
-
-    const messages = getMessages();
-
-    messages.push({
-        name,
-        content,
-        createdAt: new Date().toISOString()
-    });
-
-    try {
-
-        localStorage.setItem(
-            storageKey,
-            JSON.stringify(messages)
-        );
-
-    } catch {
-
-        showToast("편지를 저장하지 못했어요.");
-
-        return;
-    }
-
-    this.reset();
-
-    document.getElementById("notice").textContent =
-        "💌 편지가 성공적으로 저장되었어요!";
-
-    showToast("편지가 도착했어요! 💌");
-
-    renderMessages();
-});
-
-/* 잠금 화면 */
-
-function showLocked(box, emoji, message) {
-
-    const lock = document.createElement("div");
-
-    lock.className = "lock";
-    lock.textContent = emoji;
-
-    const text = document.createElement("p");
-
-    text.textContent = message;
-
-    box.append(lock, text);
-}
-
-/* 편지 목록 */
-
-function renderMessages() {
-
-    const messages = getMessages();
-
-    const box = document.getElementById("messages");
-
-    document.getElementById("messageCount").textContent =
-        `총 ${messages.length}개의 편지가 도착했어요!`;
-
-    box.replaceChildren();
-
-    // 공개 전에는 주인도 열람 불가
-
-    if (!isOpen()) {
-
-        showLocked(
-            box,
-            "🔒",
-            "편지는 2027년 1월 1일 자정에 공개됩니다."
-        );
-
-        return;
-    }
-
-    // 공개 후에도 일반 방문자는 열람 불가
-
-    if (!isOwner()) {
-
-        showLocked(
-            box,
-            "🔐",
-            "편지는 주인 전용 링크로 접속한 사람만 읽을 수 있습니다."
-        );
-
-        return;
-    }
-
-    // 공개 시간이 지났고 주인인 경우
-
-    if (messages.length === 0) {
-
-        box.textContent =
-            "아직 도착한 편지가 없어요.";
-
-        return;
-    }
-
-    messages.forEach(message => {
-
-        const card = document.createElement("div");
-
-        card.className = "message";
-
-        const author = document.createElement("strong");
-
-        author.textContent = "From. " + message.name;
-
-        const content = document.createElement("p");
-
-        content.textContent = message.content;
-
-        card.append(author, content);
-
-        box.appendChild(card);
-    });
-}
-
-/* 팝업 */
-
-function openModal(id) {
-
-    document.getElementById(id)
-        .classList.add("active");
-
-    if (id === "createModal") {
-        document.getElementById("newPaperName").focus();
-    }
-}
-
-function closeModal(id) {
-
-    document.getElementById(id)
-        .classList.remove("active");
-}
-
-document.getElementById("createModal")
-.addEventListener("click", function(e) {
-
-    if (e.target === this) {
-        closeModal("createModal");
-    }
-});
-
-/* 새 롤링페이퍼 생성 */
-
-document.getElementById("createForm")
-.addEventListener("submit", function(e) {
-
-    e.preventDefault();
-
-    const name = document
-        .getElementById("newPaperName")
-        .value.trim();
-
-    if (!name) return;
-
-    // 고유 롤링페이퍼 ID
-
-    const id = generateToken().slice(0, 24);
-
-    // 주인 전용 비밀 토큰
-
-    const token = generateToken();
-
-    const info = {
-        id,
-        name,
-        ownerToken: token,
-        createdAt: new Date().toISOString()
-    };
-
-    try {
-
-        localStorage.setItem(
-            "paper_info_" + id,
-            JSON.stringify(info)
-        );
-
-        localStorage.setItem(
-            "rollingpaper2027_" + id,
-            "[]"
-        );
-
-    } catch {
-
-        showToast("롤링페이퍼를 저장하지 못했어요.");
-
-        return;
-    }
-
-    // 일반 공유 링크
-
-    createdPublicLink = buildLink(
-        id,
-        name
-    );
-
-    // 주인 전용 링크
-
-    createdOwnerLink = buildLink(
-        id,
-        name,
-        token
-    );
-
-    document.getElementById("publicLink").value =
-        createdPublicLink;
-
-    document.getElementById("ownerLink").value =
-        createdOwnerLink;
-
-    closeModal("createModal");
-
-    openModal("successModal");
-
-    this.reset();
-});
-
-/* 링크 복사 */
-
-async function copyText(text, message) {
-
-    try {
-
-        await navigator.clipboard.writeText(text);
-
-        showToast(message);
-
-    } catch {
-
-        prompt("아래 링크를 복사해주세요.", text);
-    }
-}
-
-function copyPublicLink() {
-
-    copyText(
-        createdPublicLink,
-        "친구 공유용 링크가 복사되었어요! 🔗"
-    );
-}
-
-function copyCreatedOwnerLink() {
-
-    copyText(
-        createdOwnerLink,
-        "주인 전용 링크가 복사되었어요! 🔑"
-    );
-}
-
-function copyOwnerLink() {
-
-    if (!isOwner()) return;
-
-    const link = buildLink(
-        paperId,
-        paperName,
-        ownerToken
-    );
-
-    copyText(
-        link,
-        "주인 전용 링크가 복사되었어요! 🔑"
-    );
-}
-
-/* 주인 페이지 접속 */
-
-function enterOwnerPage() {
-
-    if (createdOwnerLink) {
-
-        location.href = createdOwnerLink;
-    }
-}
-
-/* 공유 기능 */
-
 async function sharePaper() {
-
-    // 주인 토큰을 제외한 일반 링크만 공유
-
-    const url = buildLink(
-        paperId,
-        paperName
-    );
-
-    if (location.protocol === "file:") {
-
-        showToast("웹에 배포한 후 링크를 공유해주세요.");
-
-        return;
-    }
-
+  if (!paper || !paperId) return;
+  const url = buildLink(paperId); // 주인 비밀 토큰은 절대 친구 링크에 포함하지 않음.
+  if (location.protocol === "file:") {
+    toast("웹에 배포한 주소에서 공유해 주세요.");
+    return;
+  }
+  if (navigator.share) {
     try {
+      await navigator.share({title: paper.name + " 새해 롤링페이퍼", text: "2027년 새해 편지를 남겨주세요! 💌", url});
+      return;
+    } catch (err) { if (err.name === "AbortError") return; }
+  }
+  await copyText(url, "친구 공유용 링크가 복사되었어요!");
+}
 
-        if (navigator.share) {
-
-            await navigator.share({
-
-                title:
-                    paperName + " 새해 롤링페이퍼",
-
-                text:
-                    "2027년 새해 편지를 남겨주세요! 💌",
-
-                url: url
-            });
-
-        } else {
-
-            await copyText(
-                url,
-                "공유 링크가 복사되었어요! 🔗"
-            );
-        }
-
-    } catch (error) {
-
-        if (error.name !== "AbortError") {
-
-            prompt("아래 링크를 복사해주세요.", url);
-        }
+function serverNow() { return anchorMs + (performance.now() - anchorPerf); }
+function updateCountdown() {
+  const remaining = Math.max(0, openAt - serverNow());
+  const seconds = Math.ceil(remaining / 1000);
+  const opened = paper?.is_open === true;
+  $("countdown").hidden = opened || (!paperId && remaining === 0);
+  $("celebrate").hidden = !(opened || (!paperId && remaining === 0));
+  $("days").textContent = String(Math.floor(seconds / 86400)).padStart(2,"0");
+  $("hours").textContent = String(Math.floor(seconds / 3600) % 24).padStart(2,"0");
+  $("minutes").textContent = String(Math.floor(seconds / 60) % 60).padStart(2,"0");
+  $("seconds").textContent = String(seconds % 60).padStart(2,"0");
+  if (opened) {
+    $("status").textContent = paper.is_owner ? "🔓 타임캡슐이 열렸습니다!" : "🎉 2027년 새해가 밝았습니다!";
+  } else if (!paperId && remaining === 0) {
+    $("status").textContent = "🎉 2027년 새해가 밝았습니다!";
+  } else if (remaining === 0) {
+    $("status").textContent = "서버에서 공개 시간을 확인하는 중...";
+    if (paperId && configured && !sentOpeningRefresh && !refreshing) {
+      sentOpeningRefresh = true;
+      refreshPaper();
     }
+  } else {
+    $("status").textContent = timerVerified ? "🔒 타임캡슐 공개까지" : "🔒 타임캡슐 공개까지 (예상)";
+  }
 }
-
-/* 하단 알림 */
-
-let toastTimer;
-
-function showToast(message) {
-
-    const toast = document.getElementById("toast");
-
-    toast.textContent = message;
-
-    toast.classList.add("show");
-
-    clearTimeout(toastTimer);
-
-    toastTimer = setTimeout(() => {
-
-        toast.classList.remove("show");
-
-    }, 2500);
+function showLocked(emoji, message) {
+  const icon = document.createElement("div");
+  icon.className = "lock"; icon.textContent = emoji;
+  const p = document.createElement("p");
+  p.className = "lock-text"; p.textContent = message;
+  $("messages").replaceChildren(icon, p);
 }
-
-/* 별 배경 */
-
-for (let i = 0; i < 80; i++) {
-
-    const star = document.createElement("div");
-
-    star.className = "star";
-
-    star.style.left = Math.random() * 100 + "vw";
-
-    star.style.top = Math.random() * 100 + "vh";
-
-    const size = Math.random() * 3 + 1;
-
-    star.style.width = size + "px";
-
-    star.style.height = size + "px";
-
-    star.style.animationDelay =
-        Math.random() * 3 + "s";
-
-    document.body.appendChild(star);
+function renderMessages() {
+  $("messageCount").textContent = "총 " + paper.count + "개의 편지가 도착했어요!";
+  if (!paper.is_open) {
+    showLocked("🔒","편지는 2027년 1월 1일 자정부터 주인만 읽을 수 있어요.");
+    return;
+  }
+  if (!paper.is_owner) {
+    showLocked("🔐","편지는 주인 전용 링크로 접속한 사람만 읽을 수 있어요.");
+    return;
+  }
+  $("messages").replaceChildren();
+  if (!paper.letters.length) {
+    $("messages").textContent = "아직 도착한 편지가 없어요.";
+    return;
+  }
+  for (const letter of paper.letters) {
+    const card = document.createElement("article");
+    card.className = "message";
+    const sender = document.createElement("strong");
+    sender.textContent = "From. " + letter.sender;
+    const content = document.createElement("p");
+    content.textContent = letter.content; // 사용자 입력은 HTML로 실행하지 않음.
+    card.append(sender, content);
+    $("messages").append(card);
+  }
 }
-
-/* 다른 탭과 동기화 */
-
-window.addEventListener("storage", function(e) {
-
-    if (e.key === storageKey) {
-
-        renderMessages();
+async function refreshPaper() {
+  if (!paperId || !configured || refreshing) return;
+  refreshing = true;
+  try {
+    const data = await rpc("rp27_get", {p_id:paperId, p_owner_token:ownerToken});
+    anchorMs = Date.parse(data.server_now);
+    anchorPerf = performance.now();
+    openAt = Date.parse(data.open_at);
+    timerVerified = true;
+    if (!data.found) {
+      paper = null;
+      $("homePanel").hidden = false;
+      $("letterPanel").hidden = true;
+      $("messagePanel").hidden = true;
+      $("ownerPanel").hidden = true;
+      $("ownerBadge").hidden = true;
+      $("shareButton").disabled = true;
+      $("connectionNotice").textContent = "존재하지 않는 롤링페이퍼 링크예요.";
+      return;
     }
+    paper = data;
+    $("paperTitle").textContent = data.name + " 새해 롤링페이퍼";
+    document.title = data.name + " | 2027 새해 롤링페이퍼";
+    $("homePanel").hidden = true;
+    $("letterPanel").hidden = false;
+    $("messagePanel").hidden = false;
+    $("ownerBadge").hidden = !data.is_owner;
+    $("ownerPanel").hidden = !data.is_owner;
+    $("shareButton").disabled = false;
+    $("sendButton").disabled = sending || data.count >= 500;
+    if (data.count >= 500) $("notice").textContent = "편지 500개가 모두 채워졌어요.";
+    else if (rawToken && !data.is_owner) $("notice").textContent = "주인 링크가 올바르지 않아 방문자로 접속했어요.";
+    renderMessages();
+  } catch {
+    if (!paper) {
+      $("homePanel").hidden = false;
+      $("connectionNotice").textContent = "Supabase 연결에 실패했어요. URL, 공개 키, SQL 실행 여부를 확인해 주세요.";
+      $("messageCount").textContent = "연결 실패";
+      showLocked("⚠️", "잠시 후 자동으로 다시 연결합니다.");
+    } else {
+      $("notice").textContent = "새로운 편지를 가져오지 못했어요. 잠시 후 다시 확인합니다.";
+    }
+  } finally {
+    refreshing = false;
+    updateCountdown();
+  }
+}
+async function openCreate() {
+  if (!configured) {
+    toast("먼저 코드에 Supabase URL과 공개 키를 입력해주세요.");
+    return;
+  }
+  $("createNotice").textContent = "";
+  $("createModal").showModal();
+  $("newPaperName").focus();
+}
+$("createButton").addEventListener("click", openCreate);
+$("homeCreate").addEventListener("click", openCreate);
+$("cancelCreate").addEventListener("click", () => $("createModal").close());
+$("createForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const name = $("newPaperName").value.trim();
+  if (!name) return;
+  $("submitCreate").disabled = true;
+  $("cancelCreate").disabled = true;
+  $("createNotice").textContent = "새 롤링페이퍼를 만들고 있어요...";
+  try {
+    const data = await rpc("rp27_create", {p_name:name});
+    createdPublic = buildLink(data.id);
+    createdOwner = buildLink(data.id, data.owner_token);
+    $("publicLink").value = createdPublic;
+    $("ownerLink").value = createdOwner;
+    $("createModal").close();
+    $("successModal").showModal();
+    $("createForm").reset();
+  } catch {
+    $("createNotice").textContent = "생성하지 못했어요. Supabase 연결 상태를 확인하고 다시 시도해 주세요.";
+  } finally {
+    $("submitCreate").disabled = false;
+    $("cancelCreate").disabled = false;
+  }
 });
-
-/* 초기 실행 */
-
-renderMessages();
-
+$("createModal").addEventListener("cancel", e => { if ($("submitCreate").disabled) e.preventDefault(); });
+// 링크를 보관하기 전 ESC로 완료 팝업을 닫지 못하게 함.
+$("successModal").addEventListener("cancel", e => e.preventDefault());
+$("copyPublicCreated").addEventListener("click", () => copyText(createdPublic, "친구 링크가 복사되었어요!"));
+$("copyOwnerCreated").addEventListener("click", () => copyText(createdOwner, "주인 전용 링크가 복사되었어요!"));
+$("enterOwner").addEventListener("click", () => { if (createdOwner) location.href = createdOwner; });
+$("shareButton").addEventListener("click", sharePaper);
+$("ownerShare").addEventListener("click", sharePaper);
+$("copyOwner").addEventListener("click", () => {
+  if (paper?.is_owner && ownerToken) copyText(buildLink(paperId, ownerToken), "주인 전용 링크가 복사되었어요!");
+});
+$("content").addEventListener("input", () => { $("length").textContent = $("content").value.length; });
+$("letterForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  if (!paper || !paperId || $("sendButton").disabled) return;
+  const sender = $("sender").value.trim(), content = $("content").value.trim();
+  if (!sender || !content) {
+    $("notice").textContent = "닉네임과 편지 내용을 입력해 주세요.";
+    return;
+  }
+  sending = true;
+  $("sendButton").disabled = true;
+  $("notice").textContent = "편지를 저장하고 있어요...";
+  try {
+    const result = await rpc("rp27_write", {p_id:paperId, p_sender:sender, p_content:content});
+    paper.count = result.count;
+    $("messageCount").textContent = "총 " + result.count + "개의 편지가 도착했어요!";
+    $("letterForm").reset(); $("length").textContent = "0";
+    $("notice").textContent = "💌 편지가 성공적으로 저장되었어요!";
+    toast("편지가 도착했어요! 💌");
+  } catch (err) {
+    $("notice").textContent = err.message === "PAPER_FULL" ? "편지 500개가 모두 채워졌어요." : "저장에 실패했어요. 다시 시도해 주세요.";
+    if (err.message === "PAPER_FULL") paper.count = 500;
+  } finally {
+    sending = false;
+    $("sendButton").disabled = paper.count >= 500;
+    refreshPaper();
+  }
+});
+for (let i=0;i<70;i++) {
+  const star = document.createElement("div");
+  star.className="star"; star.setAttribute("aria-hidden","true");
+  star.style.left=Math.random()*100+"vw";
+  star.style.top=Math.random()*100+"vh";
+  const size=1+Math.random()*2.4;
+  star.style.width=star.style.height=size+"px";
+  star.style.animationDelay=-Math.random()*3+"s";
+  document.body.append(star);
+}
+if (!configured) {
+  $("connectionNotice").textContent = "설정 필요: index.html의 SUPABASE_URL과 SUPABASE_KEY를 실제 프로젝트 값으로 바꿔 주세요.";
+} else if (requestedId && !paperId) {
+  $("connectionNotice").textContent = "올바르지 않은 롤링페이퍼 주소예요.";
+} else if (paperId) {
+  $("homePanel").hidden = true;
+  $("messagePanel").hidden = false;
+  showLocked("⏳","롤링페이퍼를 불러오는 중...");
+  refreshPaper();
+}
 updateCountdown();
-
 setInterval(updateCountdown, 1000);
-
+setInterval(refreshPaper, 15000);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) refreshPaper(); });
 </script>
-
 </body>
 </html>
